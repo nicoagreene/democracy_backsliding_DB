@@ -227,4 +227,15 @@ LIMIT 20;
 avg violation length is : 259.1646191646192 characters
 avg summary length is : 391.6928746928747 characters
 
+Project Development timeline over the next few weeks:
+
+11.29: MVP mockup to show to others
+    -How to balance learning with getting the product done within this
+
+Week of 11.29
+    -get feedback from DS libarians/ students
+
+12.11: In class presentation about Democratic Erosion Archive
+
+
 """
