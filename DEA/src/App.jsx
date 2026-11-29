@@ -1,28 +1,9 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import Header from './components/Header'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
     <>
-      <section id="header">
-        <headerButton title="Browse"/>
-      </section>
+      <Header />
     </>
   )
-}
-
-export default App
-
-
-function headerButton({title, buttonClick}){
-  return <button
-          className="square"
-          onClick={buttonClick}
-          >{title}
-          </button>
 }
