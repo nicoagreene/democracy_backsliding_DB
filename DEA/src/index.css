@@ -47,13 +47,13 @@ h2 {
 }
 
 h1 {
-  font-size: 32px;
+  font-size: 24px;
   letter-spacing: -1.68px;
   margin: 32px 0;
   font-weight: 700;
 }
 h2 {
-  font-size: 32px;
+  font-size: 20px;
   letter-spacing: -1.68px;
   margin: 32px 0;
   font-weight: 500;
@@ -63,7 +63,7 @@ p {
    font-family: var(--text);
    color: var(--text-c);
    margin: 0;
-   font-size: 24px;
+   font-size: 12px;
    letter-spacing: -1.68px;
    margin: 32px 0;
    font-weight: 500;

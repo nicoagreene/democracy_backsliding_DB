@@ -1,0 +1,45 @@
+/* Homepage body: everything stacked and left aligned */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;             /* space between intro, search and featured */
+  padding: 32px 24px;
+  text-align: left;      /* override the centering set on #root */
+  width: 0;              /* don't let the text widen the page column... */
+  min-width: 100%;       /* ...just fill the width set by the header */
+  box-sizing: border-box;
+}
+
+/* Replace the global h1/h2/p margins; spacing is handled by gap */
+.home-title,
+.home-blurb,
+.home-featured-title {
+  margin: 0;
+  letter-spacing: normal;
+}
+
+.home-blurb {
+  margin-top: 12px;      /* space between title and blurb */
+  max-width: 70ch;       /* keep lines a readable length */
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Search bar: pill shape */
+.home-search {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 24px;
+  font-family: var(--text);
+  font-size: 16px;
+  color: var(--text-c);
+  background: var(--bg);
+  border: 1px solid #c9c8ce;
+  border-radius: 999px;  /* fully rounded ends; change to adjust corner rounding */
+}
+
+.home-search:focus {
+  outline: 2px solid var(--text-h);
+  outline-offset: -1px;
+  border-color: transparent;
+}

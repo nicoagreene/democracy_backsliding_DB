@@ -237,5 +237,10 @@ Week of 11.29
 
 12.11: In class presentation about Democratic Erosion Archive
 
+Images for site:
+
+https://www.flickr.com/photos/zedzap/21633889994/in/photostream/ -- democracy Nick kenrick
+https://www.flickr.com/photos/43062973@N00/40720480973 -- statue liberty fildes
+
 
 """

@@ -1,0 +1,7 @@
+/* Shared column, only as wide as the header, centered on screen.
+   This lines the homepage's left edge up with the logo. */
+.page {
+  align-self: center;
+  width: max-content;
+  max-width: 100%;
+}
