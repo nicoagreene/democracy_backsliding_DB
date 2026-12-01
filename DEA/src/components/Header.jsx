@@ -4,7 +4,7 @@ import './Header.css'
 function HeaderButton({ title, onClick }) {
   return (
     <h1 className="header-item">
-      <button className="header-btn" onClick={onClick}>
+      < className="header-btn" onClick={onClick}>
         {title}
       </button>
     </h1>
