@@ -9,7 +9,7 @@ api = FastAPI()
 def root():
     return {"Hello": "World"}
 
-@api.get("/hiiii") #get is used to receive data from a server
+@api.get("/api/hiiii") #get is used to receive data from a server
 #So this is where the backend is. I can now putting any amount of computation here and return it with this function
 #I think it has to be in JSON?
 def hi(): 
