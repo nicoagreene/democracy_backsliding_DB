@@ -28,7 +28,7 @@ def add_item(article: str):
 #get articles for any given page on browse
 #eventually need to incorporate filtering options: Violation category, source
 # #must be defined before /articles/{cat} or "browse" gets matched as a category
-@api.get('/articles/browse')
+@api.get('/api/articles/browse')
 def get_20(page: int = 0, limit: int = 20, category: str | None = None, source: str | None = None):
     if page < 0 or limit < 1:
         raise HTTPException(status_code=400)
