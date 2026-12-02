@@ -6,7 +6,7 @@ export default function Browse (){
     
     useEffect(() => {
         async function load() {
-            const res = await fetch(`/hiiii`);
+            const res = await fetch(`/api/hiiii`);
             if (!res.ok) throw new Error(`Request failed: ${res.status}`);
             const data = await res.json();
             setMessage(data);
@@ -15,6 +15,6 @@ export default function Browse (){
     }, [])
 
     return (
-        <h1>{message ?? "loading ...."}</h1>
+        <h1>{message?.Hi ?? "loading ...."}</h1>
     )
 }
