@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ArticleView from './ArticleView';
 
 
 export default function Browse (){
@@ -26,31 +27,9 @@ export default function Browse (){
 
     return (
         <div>
-            <h1>Browse Articles</h1>
-            <ul>
-                {articles.map((a) => (
-                    <li key={a.id}>
-                        <h2>
-                            <a href={a.source_url} target="_blank" rel="noreferrer">
-                                {a.article_name}
-                            </a>
-                        </h2>
-                        <p>
-                            {a.source_name} · {a.publication_date}
-                            {a.classification && ` · ${a.classification.replace(/_/g, ' ')}`}
-                        </p>
-                        <p>{a.summary}</p>
-                        <p><strong>Why it matters:</strong> {a.violation_description}</p>
-                        <p>
-                            {a.categories.map((c) => (
-                                <span key={c} style={{ marginRight: 8 }}>
-                                    [{c.replace(/_/g, ' ')}]
-                                </span>
-                            ))}
-                        </p>
-                    </li>
-                ))}
-            </ul>
+            {articles.map((a) => (
+                <ArticleView key={a.id} {...a} />
+            ))}
         </div>
     )
 }

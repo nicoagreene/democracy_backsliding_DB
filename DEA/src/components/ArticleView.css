@@ -1,0 +1,82 @@
+/* Borderless, minimal article panel */
+.article-view {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px 0;
+  text-align: left;
+}
+
+.article-view__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.article-view__title {
+  margin: 0 0 4px;
+}
+
+.article-view__title a {
+  color: var(--text-h);
+  text-decoration: none;
+}
+
+.article-view__title a:hover {
+  color: var(--text-ho);
+  text-decoration: underline;
+}
+
+.article-view__body p {
+  margin: 0 0 12px;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.article-view__meta {
+  opacity: 0.6;
+}
+
+/* Cite button + dropdown */
+.article-view__cite {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.article-view__cite-btn {
+  font-family: var(--text);
+  font-size: 12px;
+  color: var(--text-h);
+  background: transparent;
+  border: 1px solid var(--text-h);
+  border-radius: 999px;   /* elliptical / pill shape */
+  padding: 4px 14px;
+  cursor: pointer;
+}
+
+.article-view__cite-btn:hover,
+.article-view__cite-btn[aria-expanded="true"] {
+  background: var(--text-h);
+  color: var(--bg);
+}
+
+.article-view__cite-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  width: 320px;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.article-view__cite-pop p {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: normal;
+  line-height: 1.5;
+  user-select: all;       /* one click selects the whole citation */
+  overflow-wrap: anywhere; /* long URLs wrap instead of overflowing */
+}
