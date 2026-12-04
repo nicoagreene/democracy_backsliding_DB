@@ -1,3 +1,4 @@
+import SearchBar from './SearchBar'
 import './Home.css'
 
 export default function Home() {
@@ -15,12 +16,7 @@ export default function Home() {
         </p>
       </section>
 
-      <input
-        type="search"
-        className="home-search"
-        placeholder="search for articles"
-        aria-label="Search for articles"
-      />
+      <SearchBar />
 
       <section className="home-featured">
         <h1 className="home-featured-title">Featured</h1>

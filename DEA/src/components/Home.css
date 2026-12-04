@@ -24,22 +24,3 @@
   font-size: 16px;
   line-height: 1.5;
 }
-
-/* Search bar: pill shape */
-.home-search {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px 24px;
-  font-family: var(--text);
-  font-size: 16px;
-  color: var(--text-c);
-  background: var(--bg);
-  border: 1px solid #c9c8ce;
-  border-radius: 999px;  /* fully rounded ends; change to adjust corner rounding */
-}
-
-.home-search:focus {
-  outline: 2px solid var(--text-h);
-  outline-offset: -1px;
-  border-color: transparent;
-}

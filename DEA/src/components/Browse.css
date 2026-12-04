@@ -1,0 +1,11 @@
+/* Browse page: search bar on top, results below, left aligned like Home */
+.browse {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px 24px;
+  text-align: left;      /* override the centering set on #root */
+  width: 0;              /* same trick as .home: fill the header's width */
+  min-width: 100%;
+  box-sizing: border-box;
+}
