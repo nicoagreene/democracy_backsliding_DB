@@ -44,7 +44,7 @@
 
 .article-view__cite-btn {
   font-family: var(--text);
-  font-size: 12px;
+  font-size: 20px;
   color: var(--text-h);
   background: transparent;
   border: 1px solid var(--text-h);
@@ -74,7 +74,7 @@
 
 .article-view__cite-pop p {
   margin: 0;
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: normal;
   line-height: 1.5;
   user-select: all;       /* one click selects the whole citation */
