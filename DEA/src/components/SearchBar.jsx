@@ -5,7 +5,7 @@ import './SearchBar.css';
 // Reusable search bar. Submitting routes to /browse?q=... (keeping any filters), and the Browse
 // page reads q from the URL and calls the search endpoint. Keeping the query
 // in the URL means searches can be bookmarked/shared and the back button works.
-export default function SearchBar({ placeholder = 'search for articles' }) {
+export default function SearchBar({ placeholder = 'Search for articles' }) {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const urlQuery = searchParams.get('q') ?? '';

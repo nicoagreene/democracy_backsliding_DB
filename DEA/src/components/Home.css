@@ -21,6 +21,33 @@
 .home-blurb {
   margin-top: 12px;      /* space between title and blurb */
   max-width: 70ch;       /* keep lines a readable length */
-  font-size: 16px;
+  font-size: 20px;
   line-height: 1.5;
+}
+
+/* Intro on the left half, leaf image on the right half */
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.home-intro,
+.home-leaf {
+  flex: 1 1 0;           /* each takes half the row */
+  min-width: 0;
+}
+
+.home-leaf {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+/* Stack on narrow screens */
+@media (max-width: 720px) {
+  .home-hero {
+    flex-direction: column;
+  }
 }

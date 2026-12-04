@@ -8,10 +8,10 @@
   width: 100%;
   padding: 12px 24px;
   font-family: var(--text);
-  font-size: 16px;
+  font-size: 18px;
   color: var(--text-c);
   background: var(--bg);
-  border: 1px solid #c9c8ce;
+  border: 2px solid #b7b5c2;
   border-radius: 999px;  /* fully rounded ends; change to adjust corner rounding */
 }
 

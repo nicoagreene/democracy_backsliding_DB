@@ -1,6 +1,6 @@
 /* Header bar: logo and nav centered as one row */
 .site-header {
-  --header-gap: 150px;      /* space between the logo and each button */
+  --header-gap: 250px;      /* space between the logo and each button */
   display: flex;
   justify-content: center; /* center horizontally */
   align-items: center;     /* center vertically */
