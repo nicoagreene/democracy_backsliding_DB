@@ -1,4 +1,4 @@
-/* About page: left aligned, matching the homepage layout */
+/* About page: title and blurb centered in the page column */
 .about {
   display: flex;
   flex-direction: column;
@@ -17,8 +17,13 @@
   letter-spacing: normal;
 }
 
+.about-title {
+  text-align: center;
+}
+
 .about-text {
   max-width: 70ch;       /* keep lines a readable length */
+  align-self: center;    /* center the blurb in the page column */
   font-size: 16px;
   line-height: 1.5;
 }
