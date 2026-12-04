@@ -15,7 +15,9 @@ function HeaderButton({ title, path}) {
 export default function Header() {
   return (
     <header className="site-header">
-      <img src={logo} alt="Logo" className="header-logo" />
+      <Link to="/" className="header-logo-link" aria-label="Go to home page">
+        <img src={logo} alt="Logo" className="header-logo" />
+      </Link>
       <nav className="header-nav">
         <HeaderButton title="Browse" path="/browse" />
         <HeaderButton title="About" path="/about" />

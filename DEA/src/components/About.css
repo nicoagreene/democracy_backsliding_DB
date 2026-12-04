@@ -1,0 +1,24 @@
+/* About page: left aligned, matching the homepage layout */
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;             /* space between title and paragraph */
+  padding: 32px 24px;
+  text-align: left;      /* override the centering set on #root */
+  width: 0;              /* don't let the text widen the page column... */
+  min-width: 100%;       /* ...just fill the width set by the header */
+  box-sizing: border-box;
+}
+
+/* Replace the global h1/p margins; spacing is handled by gap */
+.about-title,
+.about-text {
+  margin: 0;
+  letter-spacing: normal;
+}
+
+.about-text {
+  max-width: 70ch;       /* keep lines a readable length */
+  font-size: 16px;
+  line-height: 1.5;
+}

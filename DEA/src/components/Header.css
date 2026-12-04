@@ -8,6 +8,12 @@
   padding: 16px 24px;
 }
 
+/* Logo link back to home: flex removes the inline gap under the image */
+.header-logo-link {
+  display: flex;
+  cursor: pointer;
+}
+
 .header-logo {
   height: 75px;          /* change to resize the logo */
   width: auto;
