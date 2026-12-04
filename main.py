@@ -96,6 +96,26 @@ def get_20(page: int = 0, limit: int = 20, category: str | None = None,
         results.append(article)
     return results
 
+#list of every source in the DB with how many articles each has, for the source filter dropdown
+#most common sources first
+@api.get('/api/sources')
+def get_sources():
+    con = sqlite3.connect("articles.db")
+    con.row_factory = sqlite3.Row
+    try:
+        rows = con.execute(
+            """
+            SELECT source_name, COUNT(*) AS count
+            FROM articles
+            WHERE source_name IS NOT NULL
+            GROUP BY source_name
+            ORDER BY count DESC, source_name
+            """
+        ).fetchall()
+    finally:
+        con.close()
+    return [dict(row) for row in rows]
+
 #OLD just gives you a random article
 @api.get('/articles/{cat}')
 def get_article(cat : str):

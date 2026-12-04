@@ -1,0 +1,133 @@
+.filter-dropdown {
+  position: relative;    /* anchor for the dropdown panel */
+}
+
+/* Pill wrapping the toggle (and the clear ✕ when a value is selected) */
+.filter-dropdown__pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #c9c8ce;
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.filter-dropdown__pill.is-active {
+  border-color: var(--text-h);
+  color: var(--text-h);
+}
+
+.filter-dropdown__toggle,
+.filter-dropdown__clear {
+  font-family: var(--text);
+  font-size: 14px;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.filter-dropdown__toggle {
+  padding: 8px 16px;
+}
+
+.filter-dropdown__pill.is-active .filter-dropdown__toggle {
+  padding-right: 4px;
+}
+
+.filter-dropdown__caret {
+  margin-left: 6px;
+}
+
+.filter-dropdown__clear {
+  padding: 8px 14px 8px 6px;
+}
+
+.filter-dropdown__toggle:hover,
+.filter-dropdown__clear:hover {
+  color: var(--text-ho);
+}
+
+/* Floating panel under the pill */
+.filter-dropdown__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  width: 280px;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+}
+
+.filter-dropdown__search {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  font-family: var(--text);
+  font-size: 14px;
+  color: var(--text-c);
+  background: var(--bg);
+  border: 1px solid #c9c8ce;
+  border-radius: 8px;
+}
+
+.filter-dropdown__search:focus {
+  outline: 2px solid var(--text-h);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
+.filter-dropdown__list {
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filter-dropdown__option {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  font-family: var(--text);
+  font-size: 14px;
+  text-align: left;
+  color: var(--text-c);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter-dropdown__option:hover {
+  background: #f1f1f3;
+}
+
+.filter-dropdown__option.is-selected {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.filter-dropdown__count {
+  color: #8a8990;
+}
+
+.filter-dropdown__empty {
+  padding: 8px 10px;
+  font-size: 14px;
+  color: #8a8990;
+}
+
+/* Row of filter pills under the search bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: -16px;     /* sit a bit closer to the search bar than the page gap */
+}
