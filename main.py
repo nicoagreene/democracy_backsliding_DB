@@ -28,40 +28,65 @@ def add_item(article: str):
 #get articles for any given page on browse
 #eventually need to incorporate filtering options: Violation category, source
 # #must be defined before /articles/{cat} or "browse" gets matched as a category
-@api.get('/api/articles/browse')
-def get_20(page: int = 0, limit: int = 20, category: str | None = None, source: str | None = None):
+@api.get('/api/browse')
+def get_20(page: int = 0, limit: int = 20, category: str | None = None,
+           source: str | None = None, q: str | None = None):
     if page < 0 or limit < 1:
         raise HTTPException(status_code=400)
 
-    con = sqlite3.connect("articles.db")
-    con.row_factory = sqlite3.Row
-    cur = con.cursor()
+    # wrap each word in double quotes so FTS5 treats it as plain text
+    # (otherwise input like don't, "  or  AND  is a syntax error)
+    # quoted words separated by spaces are still ANDed together
+    match = None
+    if q and q.strip():
+        match = " ".join('"' + tok.replace('"', '""') + '"' for tok in q.split())
+
+    # search: rows come from the FTS table, ranked by relevance (bm25)
+    # browse: rows come straight from articles, newest first
+    # MATCH can't use the "? IS NULL OR" trick, so the FROM / ORDER BY change based on whether there's a search
+    if match:
+        from_clause = "FROM articles_fts JOIN articles a ON a.id = articles_fts.rowid"
+        search_clause = "AND articles_fts MATCH ?"
+        order_clause = "ORDER BY bm25(articles_fts, 10.0, 1.0, 2.0), a.id"
+        search_params = (match,)
+    else:
+        from_clause = "FROM articles a"
+        search_clause = ""
+        order_clause = "ORDER BY a.publication_date DESC, a.id"
+        search_params = ()
 
     # LIMIT = how many rows to return, OFFSET = how many rows to skip first
     # if category/source is None that part of the WHERE is always true, so no filter is applied
     # EXISTS (instead of JOIN) so an article with multiple categories isn't returned twice
     # GROUP_CONCAT squashes all of an article's categories into one comma separated string
-    #
-    cur.execute(
-        """
+    sql = f"""
         SELECT a.*,
             (SELECT GROUP_CONCAT(violation_category)
              FROM article_categories
              WHERE article_id = a.id) AS categories
-        FROM articles a
+        {from_clause}
         WHERE (? IS NULL OR EXISTS (
             SELECT 1
             FROM article_categories ac
             WHERE ac.article_id = a.id AND ac.violation_category = ?
         ))
         AND (? IS NULL OR a.source_name = ?)
-        ORDER BY publication_date DESC, id
+        {search_clause}
+        {order_clause}
         LIMIT ? OFFSET ?
-        """,
-        (category, category, source, source, limit, page * limit),
-    )
-    rows = cur.fetchall()
-    con.close()
+        """
+    params = (category, category, source, source, *search_params, limit, page * limit)
+
+    con = sqlite3.connect("articles.db")
+    con.row_factory = sqlite3.Row
+    cur = con.cursor()
+    try:
+        cur.execute(sql, params)
+        rows = cur.fetchall()
+    except sqlite3.OperationalError:
+        raise HTTPException(status_code=400, detail="Invalid search term")
+    finally:
+        con.close()
 
     results = []
     for row in rows:
@@ -95,28 +120,6 @@ def get_article(cat : str):
         raise HTTPException(status_code=404)
     
     return [rows[ri]["article_name"], rows[ri]["summary"]]
-
-#TODO add a join with articles db so that the query returns more than just summary, violation description, name
-@api.get('/articles/search/{term}')
-def keyword_search(term : str):
-    con = sqlite3.connect("articles.db")
-    con.row_factory = sqlite3.Row  # lets you access columns by name: row["article_name"]
-    cur = con.cursor()
-
-    cur.execute(
-        """
-        SELECT a.*
-        FROM articles_fts
-        JOIN articles a ON a.id = articles_fts.rowid
-        WHERE articles_fts MATCH ?
-        ORDER BY bm25(articles_fts, 10.0, 1.0, 2.0);
-        """,
-        (term,),
-    )
-    rows = cur.fetchall()
-
-    return rows
-
 
 #Get for Homepage
 
@@ -244,3 +247,5 @@ https://www.flickr.com/photos/43062973@N00/40720480973 -- statue liberty fildes
 
 
 """
+
+#TODO  Look into additional uneccesary trigger for source_name
