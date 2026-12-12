@@ -266,6 +266,10 @@ https://www.flickr.com/photos/zedzap/21633889994/in/photostream/ -- democracy Ni
 https://www.flickr.com/photos/43062973@N00/40720480973 -- statue liberty fildes
 
 
+Next step: create database to csv for download
+
+
+
 """
 
 #TODO  Look into additional uneccesary trigger for source_name
