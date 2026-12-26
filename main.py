@@ -268,6 +268,15 @@ https://www.flickr.com/photos/43062973@N00/40720480973 -- statue liberty fildes
 
 Next step: create database to csv for download
 
+Core feedback summed up:
+    -feature additions
+        -have download csv of article names
+        -add additional feature options: date, actual event
+    -Data
+        -Include detailed methodology of collection
+        -Define mission and purpose clearly on website
+
+
 
 
 """
