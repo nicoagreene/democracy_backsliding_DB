@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './ArticleView.css';
-import { sourceLabel } from './filterOptions';
+import { sourceLabel, violationLabels } from './filterOptions';
 
 // "2026-07-02" -> "July 2, 2026". Parse the parts by hand so the date
 // isn't shifted a day back by UTC -> local timezone conversion.
@@ -18,6 +18,7 @@ function formatDate(dateStr) {
 export default function ArticleView({
     article_name,
     publication_date,
+    categories,
     source_name,
     source_url,
     citation,
@@ -58,6 +59,8 @@ export default function ArticleView({
                     {source_name && sourceLabel(source_name)}
                     {source_name && publication_date && ' · '}
                     {formatDate(publication_date)}
+                    {categories && ' · '}
+                    {categories && violationLabels(categories)}
                 </p>
                 {summary && <p className="article-view__summary">Summary: {summary}</p>}
                 {violation_description && (

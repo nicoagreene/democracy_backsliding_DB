@@ -25,12 +25,57 @@ def add_item(article: str):
     articles.append(article)
     return articles
 
-#get articles for any given page on browse
-#eventually need to incorporate filtering options: Violation category, source
-# #must be defined before /articles/{cat} or "browse" gets matched as a category
 @api.get('/api/browse')
 def get_20(page: int = 0, limit: int = 20, category: str | None = None,
            source: str | None = None, q: str | None = None):
+    """
+    Return one page of articles, optionally filtered and/or searched.
+
+    Query parameters (all optional):
+      - page:     0-based page number (default 0). Rows skipped = page * limit.
+      - limit:    articles per page (default 20, must be >= 1, no upper cap).
+      - category: only articles tagged with this violation category,
+                  e.g. "immigration_and_deportations". Exact match.
+      - source:   only articles whose source_name equals this exactly.
+      - q:        full-text search over article_name, summary,
+                  violation_description and source_name. Every word must
+                  appear (words are ANDed); punctuation is treated as plain text.
+
+    Filters combine with AND. Unknown category/source values are not an
+    error, they just match nothing.
+
+    Ordering:
+      - with q:    by search relevance (title matches count most, then
+                   violation_description, then summary/source), ties by id.
+      - without q: newest publication_date first, ties by id.
+
+    Response: 200 with a JSON list (possibly empty) of article objects:
+      [
+        {
+          "id":                    int,
+          "article_name":          str,
+          "publication_date":      str,         # "YYYY-MM-DD"
+          "source_name":           str,
+          "source_url":            str,
+          "citation":              str,
+          "violation_description": str,
+          "summary":               str,
+          "classification":        str | null,  # social_contradiction | norm_violation |
+                                                # unlawful | unconstitutional | temporary_ruling
+          "contributor_id":        int | null,
+          "date_added":            str,         # "YYYY-MM-DD HH:MM:SS" (UTC)
+          "categories":            list[str]    # [] if the article has none
+        },
+        ...
+      ]
+    The list has at most `limit` items. No total count is returned; a page
+    with fewer than `limit` items (or an empty list) means there are no more.
+
+    Errors:
+      - 400 (no detail) if page < 0 or limit < 1.
+      - 400 {"detail": "Invalid search term"} if SQLite rejects the search.
+      - 422 (FastAPI) if page/limit aren't integers.
+    """
     if page < 0 or limit < 1:
         raise HTTPException(status_code=400)
 
@@ -272,6 +317,7 @@ Core feedback summed up:
     -feature additions
         -have download csv of article names
         -add additional feature options: date, actual event
+        - violation type should go in each article blurb
     -Data
         -Include detailed methodology of collection
         -Define mission and purpose clearly on website
@@ -282,3 +328,4 @@ Core feedback summed up:
 """
 
 #TODO  Look into additional uneccesary trigger for source_name
+#TODO change raw source name to string method, currently hardcoded, when new sources get added might break

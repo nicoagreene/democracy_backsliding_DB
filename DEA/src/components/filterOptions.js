@@ -20,6 +20,7 @@ export function categoryLabel(value) {
 
 // source_name in the DB -> name shown to users.
 // Any source not listed here falls back to its raw source_name.
+// This should be a function because what happens when new sources get aded to the DB?
 const SOURCE_LABELS = {
     politico: 'Politico',
     wsj: 'Wall Street Journal',
@@ -45,6 +46,27 @@ const SOURCE_LABELS = {
     axios: 'Axios',
 };
 
+const VIOLATION_LABELS = {
+    immigration_and_deportations: "Immigrations and Deportations",
+        erasure_and_censorship: 'Erasure and Censorship',
+        institutional_crackdowns: 'Institutional Crackdowns',
+        individual_rights_and_freedoms: 'Individual rights and Freedoms',
+        judicial_agency: 'Judicial Agency',
+        judicial_crackdown: 'Judicial Crackdown',
+        targeting_civil_society_attacks: 'Targeting Civil Society Attacks',
+        civil_society_resistance: 'Civil Society Resistance',
+        violence: 'Violence',
+        foreign_policy: 'Foreign Policy',
+};
+
 export function sourceLabel(value) {
     return SOURCE_LABELS[value] ?? value;
+}
+
+export function violationLabels(categories){
+    const formatted_categories = [];
+    for (const category of categories){
+        formatted_categories.push(VIOLATION_LABELS[category] ?? category)
+    }
+    return formatted_categories;
 }
