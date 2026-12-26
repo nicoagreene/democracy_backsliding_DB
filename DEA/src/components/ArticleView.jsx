@@ -90,3 +90,15 @@ export default function ArticleView({
         </article>
     );
 }
+
+/*
+function formatCategories(categories_formatted){
+    const res = ""
+    for (const category of categories_formatted){
+        res += category + " · "
+    }
+
+    if res[]
+
+}
+*/
